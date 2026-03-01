@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Fiqih | SD Ziadatul Irfan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark-green: #064e3b;
+            --emerald: #10b981;
+            --accent: #f59e0b;
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            margin: 0;
+            padding: 0;
+            color: #1e293b;
+        }
+
+        /* Nav Header Mewah */
+        header {
+            background: var(--dark-green);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            font-weight: 300;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .main-container {
+            max-width: 900px;
+            margin: -40px auto 50px;
+            padding: 0 15px;
+        }
+
+        /* Grid Kelas */
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .class-card {
+            background: var(--glass);
+            border: 2px solid transparent;
+            padding: 20px 10px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .class-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .class-card.active {
+            background: var(--gold);
+            color: white;
+            border-color: #fff;
+        }
+
+        .class-card i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Box Penjelasan */
+        .content-box {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            display: none;
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        .content-box.show {
+            display: block;
+        }
+
+        .content-box h2 {
+            color: var(--dark-green);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .topic-item {
+            margin-bottom: 25px;
+        }
+
+        .topic-header {
+            display: flex;
+            align-items: center;
+            font-weight: 800;
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+
+        .topic-header span {
+            background: var(--gold);
+            color: white;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 12px;
+            font-size: 14px;
+        }
+
+        .explanation {
+            background: #f8fafc;
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-left: 4px solid var(--emerald);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .class-grid { grid-template-columns: repeat(3, 1fr); }
+            .content-box { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ZIADATUL IRFAN PORTAL</h1>
+    <p>Pusat Informasi Kisi-Kisi Ujian Fiqih Tahun 2025/2026</p>
+</header>
+
+<div class="main-container">
+    <div class="class-grid">
+        <div class="class-card active" onclick="showTab('kls1', this)">
+            <i>I</i>
+            <b>Kelas 1</b>
+        </div>
+        <div class="class-card" onclick="showTab('kls2', this)">
+            <i>II</i>
+            <b>Kelas 2</b>
+        </div>
+        <div class="class-card" onclick="showTab('kls3', this)">
+            <i>III</i>
+            <b>Kelas 3</b>
+        </div>
+        <div class="class-card" onclick="showTab('kls4', this)">
+            <i>IV</i>
+            <b>Kelas 4</b>
+        </div>
+        <div class="class-card" onclick="showTab('kls5', this)">
+            <i>V</i>
+            <b>Kelas 5</b>
+        </div>
+        <div class="class-card" onclick="showTab('kls6', this)">
+            <i>VI</i>
+            <b>Kelas 6</b>
+        </div>
+    </div>
+
+    <div id="kls1" class="content-box show">
+        <h2>Kisi-Kisi Kelas 1: Ibadah Shalat</h2>
+        
+        <div class="topic-item">
+            <div class="topic-header"><span>1</span> Nama & Waktu Shalat</div>
+            <div class="explanation">
+                Anak-anak harus hafal nama shalat 5 waktu: <b>Subuh</b> (pagi), <b>Zuhur</b> (siang), <b>Asar</b> (sore), <b>Magrib</b> (matahari terbenam), dan <b>Isya</b> (malam). [cite: 910, 913, 919]
+            </div>
+        </div>
+
+        <div class="topic-item">
+            <div class="topic-header"><span>2</span> Jumlah Rakaat</div>
+            <div class="explanation">
+                Memahami jumlah rakaat tiap waktu: Subuh (2), Magrib (3), Zuhur, Asar, dan Isya (4 rakaat). [cite: 911, 912, 919]
+            </div>
+        </div>
+
+        <div class="topic-item">
+            <div class="topic-header"><span>3</span> Gerakan Dasar</div>
+            <div class="explanation">
+                Mengenal gerakan Shalat: Berdiri tegak, Rukuk (membungkuk), Sujud (dahi ke lantai), dan Salam (gerakan terakhir). [cite: 914, 915, 916, 920]
+            </div>
+        </div>
+    </div>
+
+    <div id="kls2" class="content-box">
+        <h2>Kisi-Kisi Kelas 2: Syarat & Rukun</h2>
+        
+        <div class="topic-item">
+            <div class="topic-header"><span>1</span> Syarat Sah Shalat</div>
+            <div class="explanation">
+                Ketentuan sebelum shalat: Harus beragama Islam, suci dari najis (badan, pakaian, tempat), menutup aurat, dan menghadap Kiblat. [cite: 884, 885, 886, 888]
+            </div>
+        </div>
+
+        <div class="topic-item">
+            <div class="topic-header"><span>2</span> Wudhu & Takbir</div>
+            <div class="explanation">
+                Wajib wudhu untuk membersihkan hadas kecil. Shalat dimulai dengan <b>Takbiratul Ihram</b> (mengucapkan Allahu Akbar). [cite: 887, 890, 891]
+            </div>
+        </div>
+
+        <div class="topic-item">
+            <div class="topic-header"><span>3</span> Rukun Pokok</div>
+            <div class="explanation">
+                Memahami rukun Shalat seperti membaca Al-Fatihah, I'tidal (bangun dari rukuk), dan Tertib (berurutan). [cite: 892, 894, 898]
+            </div>
+        </div>
+    </div>
+
+    <div id="kls3" class="content-box">
+        <h2>Kisi-Kisi Kelas 3: Tata Cara & Pembatal</h2>
+        
+        <div class="topic-item">
+            <div class="topic-header"><span>1</span> 13 Rukun Shalat</div>
+            <div class="explanation">
+                Memahami bagian pokok shalat yang tidak boleh ditinggalkan agar sah. Dilakukan dengan <b>Tuma'ninah</b> (tenang/diam sebentar). [cite: 854, 855, 859, 875]
+            </div>
+        </div>
+
+        <div class="topic-item">
+            <div class="topic-header"><span>2</span> Hal Membatalkan Shalat</div>
+            <div class="explanation">
+                Shalat batal jika: Berbicara sengaja, makan, minum, tertawa terbahak-bahak, atau banyak bergerak. [cite: 865, 866, 871, 872]
+            </div>
+        </div>
+
+        <div class="topic-item">
+            <div class="topic-header"><span>3</span> Detail Gerakan</div>
+            <div class="explanation">
+                Mengenal Duduk Tasyahud Akhir, membaca Shalawat Nabi, dan mengakhiri dengan Salam. [cite: 870, 873, 875]
+            </div>
+        </div>
+    </div>
+
+    <div id="kls4" class="content-box">
+        <h2>Kisi-Kisi Kelas 4: Shalat Berjamaah</h2>
+        
+        <div class="topic-item">
+            <div class="topic-header"><span>1</span> Keutamaan Jamaah</div>
+            <div class="explanation">
+                Shalat bersama minimal 2 orang (Imam & Makmum). Pahalanya <b>27 kali lipat</b> dibanding shalat sendiri. [cite: 1213, 1218, 1221, 1315, 1316]
+            </div>
+        </div>
+
+        <div class="topic-item">
+            <div class="topic-header"><span>2</span> Syarat Imam & Makmum</div>
+            <div class="explanation">
+                Imam harus baligh, berakal, dan fasih bacaannya. Makmum wajib mengikuti gerakan imam dan tidak mendahuluinya. [cite: 1241, 1243, 1245, 1250, 1253, 1258]
+            </div>
+        </div>
+
+        <div class="topic-item">
+            <div class="topic-header"><span>3</span> Makmum Masbuk</div>
+            <div class="explanation">
+                Cara bagi makmum yang terlambat: langsung mengikuti posisi imam, lalu menambah rakaat yang kurang setelah imam salam. [cite: 1268, 1278, 1281, 1320, 1323]
+            </div>
+        </div>
+    </div>
+
+    <div id="kls5" class="content-box">
+        <h2>Kisi-Kisi Kelas 5: Shalat Sunnah</h2>
+        
+        <div class="topic-item">
+            <div class="topic-header"><span>1</span> Jenis Shalat Sunnah</div>
+            <div class="explanation">
+                Memahami shalat yang tidak wajib tapi berpahala: <b>Rawatib</b> (mengiringi shalat fardhu), <b>Dhuha</b> (pagi), dan <b>Tahajud</b> (malam). [cite: 1078, 1104, 1113, 1117]
+            </div>
+        </div>
+
+        <div class="topic-item">
+            <div class="topic-header"><span>2</span> Rawatib Qabliyah & Ba'diyah</div>
+            <div class="explanation">
+                Qabliyah dilakukan sebelum shalat fardhu, Ba'diyah dilakukan sesudahnya. Berfungsi sebagai pelengkap kekurangan shalat wajib. [cite: 1123, 1148, 1096, 1178]
+            </div>
+        </div>
+
+        <div class="topic-item">
+            <div class="topic-header"><span>3</span> Istikharah & Taubat</div>
+            <div class="explanation">
+                Istikharah untuk memohon petunjuk pilihan, dan Shalat Taubat untuk memohon ampunan setelah berbuat dosa. [cite: 1136, 1138, 1141, 1142]
+            </div>
+        </div>
+    </div>
+
+    <div id="kls6" class="content-box">
+        <h2>Kisi-Kisi Kelas 6: Rukhsah & Ibadah Khusus</h2>
+        
+        <div class="topic-item">
+            <div class="topic-header"><span>1</span> Jama' & Qashar</div>
+            <div class="explanation">
+                Keringanan (Rukhsah) bagi musafir: <b>Jama'</b> (menggabung 2 shalat) dan <b>Qashar</b> (meringkas 4 rakaat menjadi 2). [cite: 938, 940, 943, 945, 1051]
+            </div>
+        </div>
+
+        <div class="topic-item">
+            <div class="topic-header"><span>2</span> Kondisi Darurat</div>
+            <div class="explanation">
+                Boleh shalat sambil duduk/berbaring bagi orang sakit, serta <b>Tayamum</b> dengan debu jika tidak ada air. [cite: 971, 974, 976, 1042, 1043]
+            </div>
+        </div>
+
+        <div class="topic-item">
+            <div class="topic-header"><span>3</span> Shalat Jumat</div>
+            <div class="explanation">
+                Hukumnya wajib bagi laki-laki. Memerlukan Khutbah (2 kali) dan dilakukan berjamaah di waktu Zuhur. [cite: 989, 992, 996, 1007, 1044, 1045]
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 Kurikulum PAI - SD Ziadatul Irfan Tarumajaya<br>
+        <i>"Belajar Fiqih Lebih Mudah dengan Teknologi"</i>
+    </div>
+</div>
+
+<script>
+    function showTab(classId, element) {
+        // Hilangkan class active dari semua kartu
+        document.querySelectorAll('.class-card').forEach(card => {
+            card.classList.remove('active');
+        });
+        
+        // Hilangkan class show dari semua box konten
+        document.querySelectorAll('.content-box').forEach(box => {
+            box.classList.remove('show');
+        });
+
+        // Aktifkan kartu & konten yang dipencet
+        element.classList.add('active');
+        document.getElementById(classId).classList.add('show');
+
+        // Scroll halus ke arah konten
+        window.scrollTo({
+            top: document.querySelector('.class-grid').offsetTop - 20,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+</body>
+</html>
